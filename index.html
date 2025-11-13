@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Mall - E-Commerce Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    header {
+      background-color: #0078d7;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 20px;
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      padding: 8px;
+      margin: 6px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005ea6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="font-style:sanserif,verdana ;">..MallZ..</h1>
+    <nav>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('products')">Products</a>
+      <a href="#" onclick="showSection('register')">Register</a>
+      <a href="#" onclick="showSection('login')">Login</a>
+      <a href="#" onclick="showSection('contact')">Contact Us</a>
+      <a href="#" onclick="showSection('about')">About Us</a>
+    </nav>
+  </header>
+
+  <section id="home" class="active">
+    <h2>Welcome to E-Mall</h2>
+    <p>Browse our products, manage your wishlist, and check your orders.</p>
+    <center>
+  <img src="c:\Users\Priyadharshini\Downloads\shop.jpeg" height="600px" width="800px"/>
+  </center>
+  </section>
+  
+  <section id="products">
+    <h2>Products</h2>
+    <div class="card">
+      <h3>Wireless Headphones</h3>
+      <img src="c:\Users\Priyadharshini\Downloads\hphone.jpeg" alt="headphone"/><br>
+      <p>Price: ₹1999 | Rating: ⭐ 4.5</p>
+      <button onclick="addToWishlist('Wireless Headphones')">Add to Wishlist</button>
+      <button onclick="addToOrders('Wireless Headphones')">Buy Now</button>
+    </div>
+    <div class="card">
+      <h3>Smartphone 6.5"</h3>
+      <img src="c:\Users\Priyadharshini\Downloads\smphone.jpeg" alt="Smartphone"/><br>
+      <p>Price: ₹14999 | Rating: ⭐ 4.2</p>
+      <button onclick="addToWishlist('Smartphone 6.5')">Add to Wishlist</button>
+      <button onclick="addToOrders('Smartphone 6.5')">Buy Now</button>
+    </div>
+    <div class="card">
+        <h3>Earpods</h3>
+        <img src="c:\Users\Priyadharshini\Downloads\eph.jpeg" alt="Earpods"/><br>
+        <p>Price: ₹1500 | Rating: ⭐ 4.3</p>
+        <button onclick="addToWishlist('Earpods')">Add to wishlist</button>
+        <button onclick="addToOrders('Earpods')">Buy now</button>
+    </div>
+    <div class="card">
+        <h3>MacBook</h3>
+        <img src="c:\Users\Priyadharshini\Downloads\mab.jpeg" alt="MacBook"/><br>
+        <p>Price: ₹150000 | Rating: ⭐ 4.9</p>
+        <button onclick="addToWishlist('MacBook')">Add to wishlist</button>
+        <button onclick="addToOrders('MacBook')">Buy now</button>
+    </div>
+    
+    <div class="card">
+        <h3>lipstick</h3>
+        <img src="c:\Users\Priyadharshini\Downloads\ls.jpeg" alt="lipstick"/><br>
+        <p>Price: ₹1500 | Rating: ⭐ 4.9</p>
+        <button onclick="addToWishlist('lipstick')">Add to wishlist</button>
+        <button onclick="addToOrders('lipstick')">Buy now</button>
+    </div>
+    <div class="card">
+        <h3>shampoo</h3>
+        <img src="c:\Users\Priyadharshini\Desktop\sh.jpeg" alt="shampoo"/><br>
+        <p>Price: ₹450 | Rating: ⭐ 4.8</p>
+        <button onclick="addToWishlist('shampoo')">Add to wishlist</button>
+        <button onclick="addToOrders('shampoo')">Buy now</button>
+    </div>
+  </section>
+
+  <section id="register">
+    <h2>User Registration</h2>
+    <input id="regName" type="text" placeholder="Full Name" />
+    <input id="regEmail" type="email" placeholder="Email" />
+    <input id="regPass" type="password" placeholder="Password" />
+    <input id="regConfirm" type="password" placeholder="Confirm Password" />
+    <button onclick="registerUser()">Register</button>
+    <p id="regMsg"></p>
+  </section>
+
+  <section id="login">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email" />
+    <input id="loginPass" type="password" placeholder="Password" />
+    <button onclick="loginUser()">Login</button>
+    <p id="loginMsg"></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Customer Care</h2>
+    <textarea id="contactMsg" placeholder="Write your message here..."></textarea>
+    <button onclick="sendMessage()">Send Message</button>
+    <p id="contactStatus"></p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>E-Mall is a demo e-commerce portal showcasing front-end web development with validation, wishlist, and orders.</p>
+  </section>
+
+  <section id="wishlist">
+    <h2>Your Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+  </section>
+
+  <section id="orders">
+    <h2>Your Orders</h2>
+    <ul id="orderItems"></ul>
+  </section>
+
+  <script>
+    const wishlist = [];
+    const orders = [];
+
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function addToWishlist(item) {
+      wishlist.push(item);
+      alert(item + " added to wishlist!");
+      updateWishlist();
+      showSection('wishlist');
+    }
+
+    function addToOrders(item) {
+      orders.push(item);
+      alert("Order placed for " + item + "!");
+      updateOrders();
+      showSection('orders');
+    }
+
+    function updateWishlist() {
+      const ul = document.getElementById("wishlistItems");
+      ul.innerHTML = "";
+      wishlist.forEach(i => {
+        const li = document.createElement("li");
+        li.textContent = i;
+        ul.appendChild(li);
+      });
+    }
+
+    function updateOrders() {
+      const ul = document.getElementById("orderItems");
+      ul.innerHTML = "";
+      orders.forEach(i => {
+        const li = document.createElement("li");
+        li.textContent = i + " - " + new Date().toLocaleString();
+        ul.appendChild(li);
+      });
+    }
+
+    function registerUser() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
+      const msg = document.getElementById("regMsg");
+
+      if (!name || !email || pass.length < 5 || pass !== confirm) {
+        msg.textContent = "⚠️ Please enter valid details!";
+        msg.style.color = "red";
+      } else {
+        msg.textContent = "✅ Registration successful!";
+        msg.style.color = "green";
+      }
+    }
+
+    function loginUser() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const msg = document.getElementById("loginMsg");
+
+      if (email === "user@example.com" && pass === "12345") {
+        msg.textContent = "✅ Login successful!";
+        msg.style.color = "green";
+        alert("Welcome " + email);
+      } else {
+        msg.textContent = "❌ Invalid credentials!";
+        msg.style.color = "red";
+      }
+    }
+
+    function sendMessage() {
+      const message = document.getElementById("contactMsg").value.trim();
+      const status = document.getElementById("contactStatus");
+      if (!message) {
+        status.textContent = "⚠️ Please enter a message!";
+        status.style.color = "red";
+      } else {
+        status.textContent = "✅ Message sent! We'll get back to you soon.";
+        status.style.color = "green";
+      }
+    }
+  </script>
+</body>
+</html>
